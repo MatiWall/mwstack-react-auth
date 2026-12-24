@@ -127,15 +127,14 @@ const AuthHandler = () => {
     const {loginUser} = useAuthContext();
 
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
+    // In the fragment, which browsers do not send to servers, so the token stays out of their logs.
+    const params = new URLSearchParams(location.hash.slice(1));
     const token = params.get(TOKEN_KEY_FROM_AUTH_SERVICE);
     if (token) {
         storeToken(token);
         loginUser(token)
-      // Clean the URL by removing the token param without reloading page
-        params.delete(TOKEN_KEY_FROM_AUTH_SERVICE);
-        const cleanSearch = params.toString();
-        const cleanUrl = location.pathname + (cleanSearch ? `?${cleanSearch}` : '');
+      // Clean the URL by removing the token without reloading the page
+        const cleanUrl = location.pathname + location.search;
         window.history.replaceState(null, '', cleanUrl);
 
         // Redirect to home or intended page without token in URL
