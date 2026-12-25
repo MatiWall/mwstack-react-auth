@@ -1,5 +1,5 @@
 
 
-import { AuthProvider, AuthHandler, useAuthContext } from "./provider";
+import { AuthProvider, AuthHandler, useAuthContext, authPageUrl } from "./provider";
 
-export { AuthProvider, AuthHandler, useAuthContext };
+export { AuthProvider, AuthHandler, useAuthContext, authPageUrl };
