@@ -1,0 +1,5 @@
+# Read by the home-lab build pipeline. Pushing a tag like v1.2.3 publishes this package to
+# verdaccio.mw.local with that version; package.json must already have it (bump, commit, tag).
+packages:
+  - path: .
+    type: npm
